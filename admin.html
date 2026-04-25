@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>点名系统 - 后台管理</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>点名系统 - 后台管理</h1>
+            <p id="modeIndicator" style="font-size: 12px; margin-top: 5px; opacity: 0.8;"></p>
+        </header>
+
+        <main>
+            <!-- 登录区域 -->
+            <section id="loginSection" class="section">
+                <h2>管理员登录</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">用户名：</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">密码：</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">登录</button>
+                </form>
+            </section>
+
+            <!-- 管理面板 -->
+            <section id="adminPanel" class="section" style="display: none;">
+                <div class="panel-header">
+                    <h2>管理面板</h2>
+                    <button id="logoutBtn" class="btn btn-secondary">退出登录</button>
+                </div>
+
+                <!-- 新增点名名单 -->
+                <div class="card">
+                    <h3>新增点名名单</h3>
+                    <form id="createListForm">
+                        <div class="form-group">
+                            <label for="listName">名单名称：</label>
+                            <input type="text" id="listName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="memberList">名单成员（每行一个姓名）：</label>
+                            <textarea id="memberList" rows="10" required placeholder="张三&#10;李四&#10;王五"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">生成</button>
+                    </form>
+                </div>
+
+                <!-- 点名列表 -->
+                <div class="card">
+                    <h3>点名列表</h3>
+                    <div id="rollCallLists"></div>
+                </div>
+
+                <!-- 点名记录 -->
+                <div class="card">
+                    <h3>点名记录</h3>
+                    <div id="rollCallRecords"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 二维码弹窗 -->
+        <div id="qrModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>点名信息</h2>
+                <div id="qrCode"></div>
+                <p>编号：<strong id="rollCallCode"></strong></p>
+                <p>请扫描二维码或输入编号进行点名</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="qrcode.js"></script>
+    <script src="storage.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
